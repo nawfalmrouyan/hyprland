@@ -12,9 +12,9 @@ local special_workspace_cmds = {
 	-- --ozone-platform-hint=auto --enable-features=WebRTCPipeWireCapturer
 	["special:whatsapp"] = uwsm.app(
 		env.home
-			.. "/.config/WhatsAppWeb-linux-x64/WhatsAppWeb --ozone-platform-hint=auto --enable-features=WebRTCPipeWireCapturer"
+			.. "/.config/WhatsApp-linux-x64/WhatsApp --ozone-platform-hint=auto --enable-features=WebRTCPipeWireCapturer"
 	),
-	["special:steam"] = uwsm.app("steam"),
+	["special:steam"] = uwsm.app(env.envExec .. "steam"),
 	["special:update"] = uwsm.app(env.envExec .. "kitty -1 --class=update -T update -e yay -Syu"),
 	["special:pulsemixer"] = uwsm.app(env.envExec .. "kitty -1 --class=update -T update -e pulsemixer"),
 	["special:pulsesecure"] = uwsm.app("/opt/pulsesecure/bin/pulseUI"),
@@ -113,7 +113,7 @@ local window_rules = {
 
 	{
 		name = "chatapp-rules",
-		match = { initial_class = "com.rtosta.zapzap|whatsappweb-nativefier-d40211|org.telegram.desktop" },
+		match = { initial_class = "com.rtosta.zapzap|whatsapp-nativefier-d40211|org.telegram.desktop" },
 		float = true,
 		center = true,
 		size = { 1600, 960 },
@@ -161,7 +161,7 @@ local window_rules = {
 	-- grouping rules
 	{
 		match = {
-			class = "whatsappweb-nativefier-d40211|org.telegram.desktop|spotube|com.github.th_ch.youtube_music|com.rtosta.zapzap|FortiClient|pulseUI",
+			class = "whatsapp-nativefier-d40211|org.telegram.desktop|spotube|com.github.th_ch.youtube_music|com.rtosta.zapzap|FortiClient|pulseUI",
 		},
 		group = "set",
 	},
@@ -259,7 +259,7 @@ local window_rules = {
 	{
 		name = "picker-title-rules",
 		match = {
-			initial_title = "(All files)|([Ff]ile Upload.*)|(Enter name of file to save to.*)|(blob.*)|(Open [Ff]iles)|(Open folder.*)",
+			initial_title = "(All files)|([Ff]ile Upload.*)|(Enter name of file to save to.*)|(blob.*)|(Open [Ff]ile.*)|(Open folder.*)",
 		},
 		size = { 1345, 720 },
 		float = true,
@@ -399,7 +399,7 @@ end
 M.screen_share_rule = hl.window_rule({
 	name = "noscreenshare-general",
 	match = {
-		class = "whatsappweb-nativefier-d40211|org.telegram.desktop|spotube|com.github.th_ch.youtube_music|steam|com.rtosta.zapzap",
+		class = "whatsapp-nativefier-d40211|org.telegram.desktop|spotube|com.github.th_ch.youtube_music|steam|com.rtosta.zapzap",
 	},
 	no_screen_share = true,
 })
