@@ -17,6 +17,11 @@ end, { description = "Toggle screen share privacy filter (noscreenshare rule)" }
 
 local exec_cmd = {
 	{
+		key = "Return",
+		cmd = uwsm.app(env.envExec .. "kitty -1 --class=kittyterminal"),
+		desc = "Open Terminal",
+	},
+	{
 		key = "SHIFT + T",
 		cmd = uwsm.app(env.envExec .. "kitty -1 --class=kittyterminal -T Projects -e sesh connect Projects"),
 		desc = "Open Terminal (tmux session: Projects)",
