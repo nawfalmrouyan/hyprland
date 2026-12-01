@@ -18,7 +18,7 @@ local special_workspace_cmds = {
 	["special:update"] = uwsm.app(env.envExec .. "kitty -1 --class=update -T update -e yay -Syu"),
 	["special:pulsemixer"] = uwsm.app(env.envExec .. "kitty -1 --class=update -T update -e pulsemixer"),
 	["special:pulsesecure"] = uwsm.app("/opt/pulsesecure/bin/pulseUI"),
-	["special:forticlient"] = uwsm.app("/opt/forticlient/gui/FortiClient"),
+	-- ["special:forticlient"] = uwsm.app("/opt/forticlient/gui/FortiClient"),
 	["special:rmpc"] = uwsm.app(env.envExec .. "kitty -1 -T ytm -e rmpc"),
 	["special:trash"] = uwsm.app(env.home .. "/.local/bin/sung"),
 }
@@ -102,14 +102,14 @@ local window_rules = {
 		workspace = "special:pulsesecure",
 	},
 
-	{
-		name = "forticlient-rules",
-		match = { initial_class = "FortiClient" },
-		float = true,
-		center = true,
-		size = { 900, 750 },
-		workspace = "special:forticlient",
-	},
+	-- {
+	-- 	name = "forticlient-rules",
+	-- 	match = { initial_class = "FortiClient" },
+	-- 	float = true,
+	-- 	center = true,
+	-- 	size = { 900, 750 },
+	-- 	workspace = "special:forticlient",
+	-- },
 
 	{
 		name = "chatapp-rules",
@@ -259,7 +259,7 @@ local window_rules = {
 	{
 		name = "picker-title-rules",
 		match = {
-			initial_title = "(All files)|([Ff]ile Upload.*)|(Enter name of file to save to.*)|(blob.*)|(Open [Ff]ile.*)|(Open folder.*)",
+			initial_title = "(Open file)|(All files)|([Ff]ile Upload.*)|(Enter name of file to save to.*)|(blob.*)|(Open [Ff]ile.*)|(Open folder.*)",
 		},
 		size = { 1345, 720 },
 		float = true,
