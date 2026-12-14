@@ -8,9 +8,9 @@ require("modules.config")
 require("modules.animations")
 require("modules.rules")
 require("modules.binds")
+require("scrolling")
 
 -- Plugins
-require("scrolling")
 require("wl-kbptr")
 require("scrolloverview")
 

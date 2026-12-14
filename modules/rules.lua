@@ -20,7 +20,8 @@ local special_workspace_cmds = {
 	["special:pulsesecure"] = uwsm.app("/opt/pulsesecure/bin/pulseUI"),
 	-- ["special:forticlient"] = uwsm.app("/opt/forticlient/gui/FortiClient"),
 	["special:rmpc"] = uwsm.app(env.envExec .. "kitty -1 -T ytm -e rmpc"),
-	["special:trash"] = uwsm.app(env.home .. "/.local/bin/sung"),
+	-- ["special:trash"] = uwsm.app(env.home .. "/.local/bin/sung"),
+	["special:trash"] = uwsm.app("ytm-rs"),
 }
 
 hl.on("workspace.created", function(ws)
@@ -122,7 +123,7 @@ local window_rules = {
 
 	{
 		name = "youtube-music-rules",
-		match = { class = "com.github.th_ch.youtube_music|spotube|(YouTube Music for Desktop|sung)" },
+		match = { class = "com.github.th_ch.youtube_music|spotube|(YouTube Music for Desktop|sung|ytm-rs)" },
 		float = true,
 		center = true,
 		size = { 1600, 960 },
