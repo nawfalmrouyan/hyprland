@@ -53,11 +53,11 @@ local exec_cmd = {
 		cmd = uwsm.app("env ROFI_PASS_CONFIG='" .. env.confDir .. "/rofi-pass/config' rofi-pass"),
 		desc = "Open password manager (rofi-pass)",
 	},
-	{
-		key = "Grave",
-		cmd = "vicinae vicinae://launch/wm/switch-windows",
-		desc = "Switch windows (Vicinae)",
-	},
+	-- {
+	-- 	key = "Grave",
+	--  cmd = "vicinae vicinae://launch/wm/switch-windows",
+	-- 	desc = "Focus current or last window",
+	-- },
 	{
 		key = "Y",
 		cmd = "vicinae vicinae://launch/clipboard/history",
@@ -497,6 +497,13 @@ hl.bind(mainMod .. " + Tab", function()
 end, {
 	description = "Cycle focus among windows of active application (same class)",
 	repeating = true,
+})
+
+hl.bind(mainMod .. " + Grave", function()
+    hl.dispatch(hl.dsp.window.cycle_next())
+    hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
+end, {
+	description = "Cycle focus among windows",
 })
 
 -- DMS binds for Nvidia laptop
