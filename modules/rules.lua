@@ -35,16 +35,18 @@ hl.workspace_rule({ workspace = "w[tv1]", no_border = true, no_rounding = true, 
 
 local layer_rules = {
 	{
-		match = { namespace = "rofi|logout_dialog|vicinae" },
-		dim_around = true,
+		match = { namespace = "rofi|logout_dialog|vicinae-zone" },
+		-- dim_around = true,
 		blur = true,
 		animation = "popin",
+		ignore_alpha = 0,
 	},
 	{
-		match = { namespace = "vicinae|ghostty-quick-terminal|kitty-quick-access" },
+		match = { namespace = "vicinae-zone|ghostty-quick-terminal|kitty-quick-access" },
 		blur = true,
 		above_lock = 2,
 		no_screen_share = true,
+		ignore_alpha = 0,
 	},
 	{
 		match = { namespace = "swaync.*|dms.*" },
