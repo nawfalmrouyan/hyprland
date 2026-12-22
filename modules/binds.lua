@@ -458,7 +458,7 @@ local cycle_binds = {
 		exec = "teams-for-linux-electron --ozone-platform-hint=auto",
 		desc = "Focus or launch Teams for Linux",
 	},
-	-- { key = "A", match = "class", class = "Prospect Mail", exec = "prospect-mail -enable-features=UseOzonePlatform -ozone-platform=wayland", desc = "Focus or launch Prospect Mail (Outlook)" },
+	{ key = "SHIFT + A", match = "class", class = "Prospect Mail", exec = "prospect-mail -enable-features=UseOzonePlatform -ozone-platform=wayland", desc = "Focus or launch Prospect Mail (Outlook)" },
 	{ key = "A", match = "class", class = "email.hyperbox.Hyperbox", exec = "hyperbox", desc = "Focus or launch Hyperbox email client" },
 	{ key = "Z", match = "class", class = "Apache Directory Studio", exec = "/opt/ApacheDirectoryStudio/ApacheDirectoryStudio", desc = "Focus or launch Apache Directory Studio" },
 	-- {
