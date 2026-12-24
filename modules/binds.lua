@@ -453,9 +453,9 @@ local cycle_binds = {
 	{ key = "T", match = "class", class = "kittyterminal", exec = env.envExec .. "kitty -1 --class=kittyterminal -e sesh connect stuff", desc = "Focus or launch Terminal (tmux: stuff)" },
 	{
 		key = "CTRL + O",
-		match = "title",
-		title = "Opencode",
-		exec = env.envExec .. "kitty -1 --class=kittyterminal -T Opencode -e sesh connect Opencode",
+		match = "class",
+		class = "Opencode",
+		exec = env.envExec .. "kitty -1 --class=Opencode -e sesh connect Opencode",
 		desc = "Focus or launch Terminal (tmux session: Opencode)",
 	},
 	{
@@ -466,7 +466,8 @@ local cycle_binds = {
 		desc = "Focus or launch Teams for Linux",
 	},
 	{ key = "SHIFT + A", match = "class", class = "Prospect Mail", exec = "prospect-mail -enable-features=UseOzonePlatform -ozone-platform=wayland", desc = "Focus or launch Prospect Mail (Outlook)" },
-	{ key = "A", match = "class", class = "email.hyperbox.Hyperbox", exec = "hyperbox", desc = "Focus or launch Hyperbox email client" },
+	{ key = "A", match = "class", class = "jp.nonbili.meron.standalone", exec = "meron", desc = "Focus or launch Meron email client" },
+	-- { key = "A", match = "class", class = "email.hyperbox.Hyperbox", exec = "hyperbox", desc = "Focus or launch Hyperbox email client" },
 	-- { key = "A", match = "class", class = "io.github.billsecond.mailcraft", exec = "mailcraft --control 7991", desc = "Focus or launch MailCraft email client" },
 	{ key = "Z", match = "class", class = "Apache Directory Studio", exec = "/opt/ApacheDirectoryStudio/ApacheDirectoryStudio", desc = "Focus or launch Apache Directory Studio" },
 	-- {
