@@ -18,9 +18,7 @@ local special_workspace_cmds = {
 	["special:update"] = uwsm.app(env.envExec .. "kitty -1 --class=update -T update -e yay -Syu"),
 	["special:pulsemixer"] = uwsm.app(env.envExec .. "kitty -1 --class=update -T update -e pulsemixer"),
 	["special:pulsesecure"] = uwsm.app("/opt/pulsesecure/bin/pulseUI"),
-	-- ["special:forticlient"] = uwsm.app("/opt/forticlient/gui/FortiClient"),
 	["special:rmpc"] = uwsm.app(env.envExec .. "kitty -1 -T ytm -e rmpc"),
-	-- ["special:trash"] = uwsm.app(env.home .. "/.local/bin/sung"),
 	["special:trash"] = uwsm.app("ytm-rs"),
 }
 
@@ -97,6 +95,15 @@ local window_rules = {
 	},
 
 	{
+		name = "opencode-session",
+		match = { title = "Opencode" },
+		-- `r~2` resolves to the second workspace on the focused monitor:
+		-- split-monitor-workspaces.lua pins each monitor's workspace IDs, so
+		-- the other monitors' IDs are skipped.
+		workspace = "r~2",
+	},
+
+	{
 		name = "pulse-secure-rules",
 		match = { class = "pulseUI" },
 		float = true,
@@ -104,15 +111,6 @@ local window_rules = {
 		size = { 900, 750 },
 		workspace = "special:pulsesecure",
 	},
-
-	-- {
-	-- 	name = "forticlient-rules",
-	-- 	match = { initial_class = "FortiClient" },
-	-- 	float = true,
-	-- 	center = true,
-	-- 	size = { 900, 750 },
-	-- 	workspace = "special:forticlient",
-	-- },
 
 	{
 		name = "chatapp-rules",
