@@ -11,7 +11,12 @@ local function getHostname()
 end
 
 M.hostname = getHostname()
-M.isNvidia = M.hostname ~= "opalMMU"
+-- Explicit per-host GPU kinds; unknown hosts default to neither, so new
+-- machines never silently inherit NVIDIA behaviour.
+local nvidia_hosts = { opalhp = true }
+local amd_hosts = { opalMMU = true }
+M.isNvidia = nvidia_hosts[M.hostname] == true
+M.isAMD = amd_hosts[M.hostname] == true
 M.home = os.getenv("HOME") or "/home/opal"
 M.confDir = M.home .. "/.config/hypr"
 

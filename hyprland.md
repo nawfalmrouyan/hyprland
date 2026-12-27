@@ -32,7 +32,7 @@ App commands are wrapped with `uwsm app --` in the config; the table lists the u
 | `SUPER + N` | `nvim-hypr-anywhere.sh` | Open quick text editor (nvim-hypr-anywhere) |
 | `SUPER + SHIFT + N` | `kitty -1 -T btop -e nvtop` | Open GPU task monitor (nvtop in Kitty) |
 | `SUPER + 0` | `rofi-pass` | Open password manager (rofi-pass) |
-| `SUPER + Grave` | `vicinae vicinae://launch/wm/switch-windows` | Switch windows (Vicinae) |
+| `SUPER + Grave` | `window.cycle_next` + raise | Cycle focus among windows |
 | `SUPER + Y` | `vicinae vicinae://launch/clipboard/history` | Open clipboard history (Vicinae) |
 | `SUPER + SHIFT + P` | `powerprofiles.sh` | Select power profile (Rofi) |
 | `SUPER + SHIFT + C` | `pkill bemenu \|\| bemenu_input 6` | Open quick input menu (bemenu, *release*) |
@@ -55,9 +55,10 @@ Fallback launches the app if none is open; otherwise cycles between existing win
 | `SUPER + W` | `zen` (class) | `zen-browser` | Focus or launch Zen Browser |
 | `SUPER + T` | `kittyterminal` (class) | `kitty -1 --class=kittyterminal -e sesh connect stuff` | Focus or launch Terminal (tmux: stuff) |
 | `SUPER + R` | `teams-for-linux` (class) | `teams-for-linux-electron --ozone-platform-hint=auto` | Focus or launch Teams for Linux |
-| `SUPER + A` | `Prospect Mail` (class) | `prospect-mail ...` | Focus or launch Prospect Mail (Outlook) |
+| `SUPER + A` | `email.hyperbox.Hyperbox` (class) | `hyperbox` | Focus or launch Hyperbox email client |
 | `SUPER + Z` | `Apache Directory Studio` (class) | `/opt/ApacheDirectoryStudio/ApacheDirectoryStudio` | Focus or launch Apache Directory Studio |
-| `SUPER + SHIFT + A` | `brave-browser` (class) | `brave -enable-features=UseOzonePlatform -ozone-platform=wayland` | Focus or launch Brave Browser |
+| `SUPER + SHIFT + A` | `Prospect Mail` (class) | `prospect-mail -enable-features=UseOzonePlatform -ozone-platform=wayland` | Focus or launch Prospect Mail (Outlook) |
+| `SUPER + CTRL + O` | `Opencode` (class) | `kitty -1 --class=Opencode -e sesh connect Opencode` | Focus or launch Terminal (tmux session: Opencode) |
 | `SUPER + 8` | `toipe` (class) | `kitty --class=toipe -o font_size=17 -e toofan` | Focus or launch Toipe typing practice |
 | `SUPER + CTRL + W` | `microsoft-edge` (class) | `microsoft-edge-stable` | Focus or launch Microsoft Edge |
 | `SUPER + E` | `explorer` (class) | `kitty -1 --class=explorer -T explorer -e yazi` | Focus or launch Yazi file manager |
@@ -138,16 +139,15 @@ Split-monitor setup: **5 workspaces per monitor** (`modules/workspace_names.lua`
 | `SUPER + Comma` | `focus monitor: l` | Focus left monitor |
 | `SUPER + Period` | `focus monitor: r` | Focus right monitor |
 
-Special workspaces — `SUPER + <key>` toggles, `SUPER + SHIFT + <key>` moves the focused window into it:
+Special workspaces — `SUPER + <key>` toggles the special workspace:
 
 | Key | Special workspace | Target App / Purpose |
 |---|---|---|
 | `U` | `special:terminal` | Terminal scratchpad (`kitty -e sesh connect WORK`) |
 | `Backspace` | `special:steam` | Steam |
-| `Delete` | `special:trash` | Music player (`sung` / YouTube Music) |
-| `O` | `special:whatsapp` | WhatsApp Web |
+| `Delete` | `special:trash` | Music player (`ytm-rs`) |
+| `O` | `special:whatsapp` | WhatsApp |
 | `6` | `special:pulsesecure` | Pulse Secure VPN UI |
-| `7` | `special:forticlient` | FortiClient VPN UI |
 | `I` | `special:rmpc` | Music client (`rmpc` in Kitty) |
 
 ### Media Keys (no mod, global)
@@ -261,9 +261,8 @@ NVIDIA (other hostnames):
 | Match class/title | Rules |
 |---|---|
 | `pulseUI` (class) | `float`, `center`, `900×750` $\rightarrow$ `special:pulsesecure` |
-| `FortiClient` (initial class) | `float`, `center`, `900×750` $\rightarrow$ `special:forticlient` |
-| `com.rtosta.zapzap\|whatsappweb-nativefier-d40211\|org.telegram.desktop` (initial) | `float`, `center`, `1600×960` $\rightarrow$ `special:whatsapp silent` |
-| `com.github.th_ch.youtube_music\|spotube\|(YouTube Music for Desktop\|sung)` | `float`, `center`, `1600×960` $\rightarrow$ `special:trash silent` |
+| `com.rtosta.zapzap\|whatsapp-nativefier-d40211\|org.telegram.desktop` (initial) | `float`, `center`, `1600×960` $\rightarrow$ `special:whatsapp silent` |
+| `com.github.th_ch.youtube_music\|spotube\|(YouTube Music for Desktop\|sung\|ytm-rs)` | `float`, `center`, `1600×960` $\rightarrow$ `special:trash silent` |
 | `DesktopEditors` (onlyoffice popups) | `center` |
 | `toipe\|jamesdsp\|hyprland-share-picker\|nm-connection-editor\|pavucontrol\|Gimp\|org.quickshell` | `float`, `center`, `1200×750` |
 | `qt5ct\|qt6ct\|FortiClient\|yad` | `float`, `center` |
@@ -279,7 +278,6 @@ NVIDIA (other hostnames):
 | `steam` + title `Steam\|(Sign in to Steam)` | `float`, `center`, `1600×960` $\rightarrow$ `special:steam silent` |
 | `zen` + title `Picture-in-Picture` | `float`, `max 800×800` |
 | `xwaylandvideobridge` | `float` (opacity `0.0 override`), `no_anim`, `no_focus`, `no_initial_focus` $\rightarrow$ `special:junks silent` |
-| `update` + title `update` | `float`, `1280×700`, `move (380,43)`, `animation slide` $\rightarrow$ `special:update` |
 | `nvim-hypr-anywhere` | `float`, `pin`, `center`, `1280×700`, `animation slide` |
 | initial title `btop` | `float`, `pin`, `center`, `1280×700`, `animation popin` |
 | initial title `ytm` | `float`, `center`, `1280×700`, `animation popin` |
@@ -291,7 +289,7 @@ NVIDIA (other hostnames):
 
 | Match class | Rule |
 |---|---|
-| `whatsappweb-nativefier-d40211\|org.telegram.desktop\|spotube\|com.github.th_ch.youtube_music\|com.rtosta.zapzap\|FortiClient\|pulseUI` | `group set` (can be grouped into tabs) |
+| `whatsapp-nativefier-d40211\|org.telegram.desktop\|spotube\|com.github.th_ch.youtube_music\|com.rtosta.zapzap\|FortiClient\|pulseUI` | `group set` (can be grouped into tabs) |
 | `foot\|zen\|xdg-desktop-portal-gtk` | `group override barred` (cannot be tabbed) |
 
 ### Misc
@@ -300,7 +298,7 @@ NVIDIA (other hostnames):
 |---|---|
 | `teams-for-linux` | `idle_inhibit focus` |
 | title `noscreenshare` | `no_screen_share` |
-| `whatsappweb-nativefier-d40211\|org.telegram.desktop\|spotube\|com.github.th_ch.youtube_music\|steam\|com.rtosta.zapzap` | `no_screen_share` — **dynamic rule**, toggle with `SUPER + SHIFT + O` |
+| `whatsapp-nativefier-d40211\|org.telegram.desktop\|spotube\|com.github.th_ch.youtube_music\|steam\|com.rtosta.zapzap` | `no_screen_share` — **dynamic rule**, toggle with `SUPER + SHIFT + O` |
 | `^$` class + `^$` title + xwayland + float + not fullscreen + not pin | `no_focus` (fix XWayland drags) |
 
 ---
@@ -312,13 +310,10 @@ NVIDIA (other hostnames):
 | Workspace | Command |
 |---|---|
 | `special:terminal` | `kitty --class=scratch -T scratch -e sesh connect WORK` |
-| `special:trash` | `sung` (music player) |
-| `special:whatsapp` | `WhatsAppWeb --ozone-platform-hint=auto --enable-features=WebRTCPipeWireCapturer` |
+| `special:trash` | `ytm-rs` (music player) |
+| `special:whatsapp` | `~/.config/WhatsApp-linux-x64/WhatsApp --ozone-platform-hint=auto --enable-features=WebRTCPipeWireCapturer` |
 | `special:steam` | `steam` |
-| `special:update` | `kitty -1 --class=update -T update -e yay -Syu` |
-| `special:pulsemixer` | `kitty -1 --class=update -T update -e pulsemixer` |
 | `special:pulsesecure` | `/opt/pulsesecure/bin/pulseUI` |
-| `special:forticlient` | `/opt/forticlient/gui/FortiClient` |
 | `special:rmpc` | `kitty -1 -T ytm -e rmpc` |
 
 ### Monitor split (from `split-monitor-workspaces.lua`)
@@ -339,8 +334,8 @@ Workspaces are assigned **5 per monitor** with names `一`, `二`, `三`, `四`,
 
 | Namespace | Rules |
 |---|---|
-| `rofi\|logout_dialog\|vicinae` | `dim_around`, `blur`, `animation popin` |
-| `vicinae\|ghostty-quick-terminal\|kitty-quick-access` | `blur`, `above_lock 2`, `no_screen_share` |
+| `rofi\|logout_dialog\|vicinae-zone` | `blur`, `animation popin` |
+| `vicinae-zone\|ghostty-quick-terminal\|kitty-quick-access` | `blur`, `above_lock 2`, `no_screen_share` |
 | `swaync.*\|dms.*` | `no_screen_share` |
 | `dms.bar` | `no_screen_share false` (screen share allowed) |
 | `hyprhalt` | `blur`, `ignore_alpha 0` |

@@ -15,8 +15,6 @@ local special_workspace_cmds = {
 			.. "/.config/WhatsApp-linux-x64/WhatsApp --ozone-platform-hint=auto --enable-features=WebRTCPipeWireCapturer"
 	),
 	["special:steam"] = uwsm.app(env.envExec .. "steam"),
-	["special:update"] = uwsm.app(env.envExec .. "kitty -1 --class=update -T update -e yay -Syu"),
-	["special:pulsemixer"] = uwsm.app(env.envExec .. "kitty -1 --class=update -T update -e pulsemixer"),
 	["special:pulsesecure"] = uwsm.app("/opt/pulsesecure/bin/pulseUI"),
 	["special:rmpc"] = uwsm.app(env.envExec .. "kitty -1 -T ytm -e rmpc"),
 	["special:trash"] = uwsm.app("ytm-rs"),
@@ -96,7 +94,7 @@ local window_rules = {
 
 	{
 		name = "opencode-session",
-		match = { title = "Opencode" },
+		match = { class = "Opencode" },
 		-- `r~2` resolves to the second workspace on the focused monitor:
 		-- split-monitor-workspaces.lua pins each monitor's workspace IDs, so
 		-- the other monitors' IDs are skipped.
@@ -292,16 +290,6 @@ local window_rules = {
 		no_focus = true,
 		no_initial_focus = true,
 		workspace = "special:junks silent",
-	},
-
-	{
-		name = "tui-window",
-		match = { class = "update", title = "update" },
-		animation = "slide",
-		float = true,
-		size = { 1280, 700 },
-		move = { 380, 43 },
-		workspace = "special:update",
 	},
 
 	{

@@ -190,7 +190,7 @@ local dispatch_window = {
 }
 
 for _, b in ipairs(dispatch_window) do
-	hl.bind(mainMod .. " + " .. b.key, b.action, { description = b.desc, universal_submap = true })
+	hl.bind(mainMod .. " + " .. b.key, b.action, { description = b.desc, submap_universal = true })
 end
 
 -- Group binds
@@ -264,17 +264,17 @@ local media_binds = {
 		desc = "Toggle microphone mute",
 	},
 	{
-		key = "xf86audioplay",
+		key = "XF86AudioPlay",
 		cmd = "playerctl play-pause",
 		desc = "Toggle media playback (play/pause)",
 	},
 	{
-		key = "xf86audionext",
+		key = "XF86AudioNext",
 		cmd = "playerctl next",
 		desc = "Skip to next media track",
 	},
 	{
-		key = "xf86audioprev",
+		key = "XF86AudioPrev",
 		cmd = "playerctl previous",
 		desc = "Return to previous media track",
 	},
@@ -285,7 +285,7 @@ for _, b in ipairs(media_binds) do
 		description = b.desc,
 		locked = true,
 		repeating = true,
-		universal_submap = true,
+		submap_universal = true,
 	})
 end
 
@@ -296,7 +296,6 @@ local special_workspaces = {
 	trash = { key = "Delete" },
 	whatsapp = { key = "O" },
 	pulsesecure = { key = "6" },
-	forticlient = { key = "7" },
 	rmpc = { key = "I" },
 }
 
@@ -308,19 +307,6 @@ for name, cfg in pairs(special_workspaces) do
 		description = "Toggle special workspace: " .. name,
 		submap_universal = true,
 	})
-
-	-- move to special workspace
-	hl.bind(
-		mainMod .. " + SHIFT + " .. key,
-		hl.dsp.workspace.move({
-			workspace = "special:" .. name,
-			monitor = "current",
-		}),
-		{
-			description = "Move active window to special workspace: " .. name,
-			submap_universal = true,
-		}
-	)
 end
 
 -- mouse:272 = left
@@ -466,8 +452,8 @@ local cycle_binds = {
 		desc = "Focus or launch Teams for Linux",
 	},
 	{ key = "SHIFT + A", match = "class", class = "Prospect Mail", exec = "prospect-mail -enable-features=UseOzonePlatform -ozone-platform=wayland", desc = "Focus or launch Prospect Mail (Outlook)" },
-	{ key = "A", match = "class", class = "jp.nonbili.meron.standalone", exec = "meron", desc = "Focus or launch Meron email client" },
-	-- { key = "A", match = "class", class = "email.hyperbox.Hyperbox", exec = "hyperbox", desc = "Focus or launch Hyperbox email client" },
+	{ key = "A", match = "class", class = "email.hyperbox.Hyperbox", exec = "hyperbox", desc = "Focus or launch Hyperbox email client" },
+	-- { key = "A", match = "class", class = "jp.nonbili.meron.standalone", exec = "meron", desc = "Focus or launch Meron email client" },
 	-- { key = "A", match = "class", class = "io.github.billsecond.mailcraft", exec = "mailcraft --control 7991", desc = "Focus or launch MailCraft email client" },
 	{ key = "Z", match = "class", class = "Apache Directory Studio", exec = "/opt/ApacheDirectoryStudio/ApacheDirectoryStudio", desc = "Focus or launch Apache Directory Studio" },
 	-- {
@@ -517,7 +503,7 @@ end, {
 })
 
 -- DMS binds for Nvidia laptop
-if env.hostname == "opalMMU" then
+if env.isAMD then
 	hl.bind(
 		"xf86calculator",
 		hl.dsp.exec_cmd("vicinae vicinae://launch/calculator/history"),
@@ -542,7 +528,7 @@ if env.hostname == "opalMMU" then
 	hl.bind(
 		"SHIFT + XF86MonBrightnessDown",
 		hl.dsp.exec_cmd(
-			"dms ipc call brightness toggleExponential backlight:amdgpu_bl1; dms ipc call brightness toggleExponential ddc:i2c-4"
+			"dms ipc call brightness toggleExponential backlight:amdgpu_bl1; dms ipc call brightness toggleExponential ddc-i2c-4"
 		),
 		{ description = "Toggle exponential brightness curve (internal + external)" }
 	)

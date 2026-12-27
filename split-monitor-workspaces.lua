@@ -256,7 +256,7 @@ if existing then
 		if b.name == PRIMARY_MONITOR then
 			return false
 		end
-		return false
+		return (a.x or 0) < (b.x or 0)
 	end)
 	for _, m in ipairs(existing) do
 		add_monitor(m.name)

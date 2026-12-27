@@ -45,7 +45,6 @@ local cfg = {
 		warp_on_change_workspace = 1,
 		warp_on_monitor_change = -1,
 		warp_on_toggle_special = 1,
-		default_monitor = "HDMI-A-1",
 		no_hardware_cursors = 2,
 		use_cpu_buffer = 2,
 		zoom_rigid = true,
