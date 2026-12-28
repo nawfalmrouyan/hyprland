@@ -94,7 +94,7 @@ local window_rules = {
 
 	{
 		name = "opencode-session",
-		match = { class = "Opencode" },
+		match = { class = "ai.opencode.desktop" },
 		-- `r~2` resolves to the second workspace on the focused monitor:
 		-- split-monitor-workspaces.lua pins each monitor's workspace IDs, so
 		-- the other monitors' IDs are skipped.

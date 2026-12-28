@@ -440,9 +440,9 @@ local cycle_binds = {
 	{
 		key = "CTRL + O",
 		match = "class",
-		class = "Opencode",
-		exec = env.envExec .. "kitty -1 --class=Opencode -e sesh connect Opencode",
-		desc = "Focus or launch Terminal (tmux session: Opencode)",
+		class = "ai.opencode.desktop",
+		exec = env.envExec .. "opencode-desktop",
+		desc = "Opencode Desktop",
 	},
 	{
 		key = "R",
