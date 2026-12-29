@@ -13,6 +13,7 @@ require("scrolling")
 -- Plugins
 require("wl-kbptr")
 require("scrolloverview")
+require("hyprcapture")
 
 hl.on("hyprland.start", function()
 	-- Remove button layouts on libadwaita apps. To undo:

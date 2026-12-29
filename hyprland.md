@@ -37,8 +37,13 @@ App commands are wrapped with `uwsm app --` in the config; the table lists the u
 | `SUPER + SHIFT + P` | `powerprofiles.sh` | Select power profile (Rofi) |
 | `SUPER + SHIFT + C` | `pkill bemenu \|\| bemenu_input 6` | Open quick input menu (bemenu, *release*) |
 | `SUPER + CTRL + Grave` | `kitten quick-access-terminal` | Toggle Kitty quick-access drop-down terminal (*locked*) |
-| `Print` | `quickshell -c QuickSnip -n` | Take interactive screenshot (QuickSnip) |
-| `Print` (no mod) | `quickshell -c HyprQuickFrame -n` | Screen OCR and visual search (HyprQuickFrame) |
+| `Print` (no mod) | `hl.plugin.hyprcapture.open()` | Screenshot (region/fusion) |
+| `SUPER + Print` | `hl.plugin.hyprcapture.open_editor()` | Screenshot with annotation editor |
+| `SHIFT + Print` (no SUPER) | `hl.plugin.hyprcapture.open("fullscreen")` | Fullscreen screenshot |
+| `CTRL + Print` (no SUPER) | `hl.plugin.hyprcapture.open("window")` | Window screenshot |
+| `ALT + Print` (no SUPER) | `hl.plugin.hyprcapture.record_toggle()` | Start/stop screen recording (overlay to choose target) |
+
+> Screenshot/record binds live in `hyprcapture.lua`. The former QuickSnip (`SUPER + Print`) and HyprQuickFrame OCR (`Print` no mod) binds were removed.
 | `SUPER + X` | `dms ipc call bar toggle index 0` | Toggle DMS top bar |
 | `SUPER + CTRL + P` | `dms ipc wallhavenCarousel toggle` | Toggle DMS wallpaper carousel |
 | `SUPER + CTRL + T` | `dms ipc typingSounds toggle` | Toggle DMS typing sound effects |

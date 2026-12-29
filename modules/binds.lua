@@ -80,10 +80,7 @@ local exec_cmd = {
 	{ key = "CTRL + P", cmd = "dms ipc wallhavenCarousel toggle", desc = "Toggle DMS wallpaper carousel" },
 	{ key = "CTRL + T", cmd = "dms ipc typingSounds toggle", desc = "Toggle DMS typing sound effects" },
 
-	-- screenshots
-	-- key with a space at the beginning is a bind without using the mainMod.
-	{ key = " Print", cmd = uwsm.app("quickshell -c HyprQuickFrame -n"), desc = "OCR / visual search screen area (HyprQuickFrame)" },
-	{ key = "Print", cmd = uwsm.app("quickshell -c QuickSnip -n"), desc = "Take interactive screenshot (QuickSnip)" },
+	-- screenshot/record binds now live in hyprcapture.lua
 
 	-- kitty scratch terminal
 	{
