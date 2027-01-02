@@ -12,7 +12,8 @@ local special_workspace_cmds = {
 	-- --ozone-platform-hint=auto --enable-features=WebRTCPipeWireCapturer
 	["special:whatsapp"] = uwsm.app(
 		env.home
-			.. "/.config/WhatsApp-linux-x64/WhatsApp --ozone-platform-hint=auto --enable-features=WebRTCPipeWireCapturer"
+			-- .. "/.config/WhatsApp-linux-x64/WhatsApp --ozone-platform-hint=auto --enable-features=WebRTCPipeWireCapturer"
+		  .. "/.local/bin/whatsappgo"
 	),
 	["special:steam"] = uwsm.app(env.envExec .. "steam"),
 	["special:pulsesecure"] = uwsm.app("/opt/pulsesecure/bin/pulseUI"),
@@ -112,7 +113,7 @@ local window_rules = {
 
 	{
 		name = "chatapp-rules",
-		match = { initial_class = "com.rtosta.zapzap|whatsapp-nativefier-d40211|org.telegram.desktop" },
+		match = { initial_class = "com.rtosta.zapzap|whatsapp-nativefier-d40211|org.telegram.desktop|whats-rs-preview|org.whatsappgo.Desktop" },
 		float = true,
 		center = true,
 		size = { 1600, 960 },
@@ -160,7 +161,7 @@ local window_rules = {
 	-- grouping rules
 	{
 		match = {
-			class = "whatsapp-nativefier-d40211|org.telegram.desktop|spotube|com.github.th_ch.youtube_music|com.rtosta.zapzap|FortiClient|pulseUI",
+			class = "org.whatsappgo.Desktop|whats-rs-preview|whatsapp-nativefier-d40211|org.telegram.desktop|spotube|com.github.th_ch.youtube_music|com.rtosta.zapzap|FortiClient|pulseUI",
 		},
 		group = "set",
 	},
@@ -388,7 +389,7 @@ end
 M.screen_share_rule = hl.window_rule({
 	name = "noscreenshare-general",
 	match = {
-		class = "whatsapp-nativefier-d40211|org.telegram.desktop|spotube|com.github.th_ch.youtube_music|steam|com.rtosta.zapzap",
+		class = "org.whatsappgo.Desktop|whats-rs-preview|whatsapp-nativefier-d40211|org.telegram.desktop|spotube|com.github.th_ch.youtube_music|steam|com.rtosta.zapzap",
 	},
 	no_screen_share = true,
 })

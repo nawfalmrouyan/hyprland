@@ -449,9 +449,8 @@ local cycle_binds = {
 		desc = "Focus or launch Teams for Linux",
 	},
 	{ key = "SHIFT + A", match = "class", class = "Prospect Mail", exec = "prospect-mail -enable-features=UseOzonePlatform -ozone-platform=wayland", desc = "Focus or launch Prospect Mail (Outlook)" },
-	{ key = "A", match = "class", class = "email.hyperbox.Hyperbox", exec = "hyperbox", desc = "Focus or launch Hyperbox email client" },
-	-- { key = "A", match = "class", class = "jp.nonbili.meron.standalone", exec = "meron", desc = "Focus or launch Meron email client" },
-	-- { key = "A", match = "class", class = "io.github.billsecond.mailcraft", exec = "mailcraft --control 7991", desc = "Focus or launch MailCraft email client" },
+	-- { key = "A", match = "class", class = "email.hyperbox.Hyperbox", exec = "hyperbox", desc = "Focus or launch Hyperbox email client" },
+	{ key = "A", match = "class", class = "com.flectar.mail", exec = "flectar-mail", desc = "Focus or launch Flectar email client" },
 	{ key = "Z", match = "class", class = "Apache Directory Studio", exec = "/opt/ApacheDirectoryStudio/ApacheDirectoryStudio", desc = "Focus or launch Apache Directory Studio" },
 	-- {
 	-- 	key = "SHIFT + A",
